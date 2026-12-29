@@ -3,7 +3,7 @@ import json, os, re, subprocess, sys, time, urllib.error, urllib.request
 from urllib.parse import urlsplit
 
 HOSTS = {'hoopsmatic.com', 'jsierrahoopshype.github.io', 'aderoa.github.io', 'hoopshype.com', 'www.hoopshype.com'}
-DRIVER = 'http://127.0.0.1:4445'
+DRIVER = 'http://localhost:4445'
 SCREENS = 5  # pictures per page, one screen further down each time
 
 
@@ -49,6 +49,19 @@ def call(method, path, body=None, timeout=120):
         raise RuntimeError(e.read().decode(errors='replace')[:400])
 
 
+def ready(driver, seconds=90):
+    end = time.time() + seconds
+    while time.time() < end:
+        if driver.poll() is not None:
+            sys.exit('safaridriver stopped with code %s' % driver.returncode)
+        try:
+            call('GET', '/status', timeout=5)
+            return
+        except (OSError, RuntimeError, ValueError, KeyError):
+            time.sleep(1)
+    sys.exit('safaridriver never answered')
+
+
 def main():
     urls = pages(os.environ.get('PAGES', ''))
     device, version = pick(json.loads(simctl('list', 'devices', 'available', '--json')), os.environ.get('DEVICE', '').strip())
@@ -62,7 +75,7 @@ def main():
     driver = subprocess.Popen(['safaridriver', '-p', '4445'])
     session = None
     try:
-        time.sleep(3)
+        ready(driver)
         session = call('POST', '/session', {'capabilities': {'alwaysMatch': {
             'browserName': 'safari', 'platformName': 'iOS', 'safari:useSimulator': True, 'safari:deviceUDID': device['udid']}}}, 300)['sessionId']
         s = '/session/' + session

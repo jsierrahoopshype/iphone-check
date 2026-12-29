@@ -20,7 +20,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Allow Safari to be driven
         run: sudo safaridriver --enable
       - name: Look at the pages
