@@ -18,7 +18,9 @@ add('Button or link hard to hit: under 24 by 24', small.filter((e) => {
   e.scrollIntoView({ block: 'center', behavior: 'instant' });
   const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
   if (!hits(e, x, y)) return false; // covered or clipped: not what a finger is after
-  return !(hits(e, x, y - 11) && hits(e, x, y + 11) && hits(e, x - 11, y) && hits(e, x + 11, y));
+  // 24px in each direction, on either side of the middle or across it.
+  const span = (dx, dy) => { let n = 0; for (const d of [1, -1]) for (let i = 1; i <= 24 && hits(e, x + d * i * dx, y + d * i * dy); i++) n++; return n; };
+  return span(1, 0) < 23 || span(0, 1) < 23;
 }));
 scrollTo({ top: y0, behavior: 'instant' });
 // "Orlando Magic at / Charlotte Hornets": the little word left hanging at the end of a line.
