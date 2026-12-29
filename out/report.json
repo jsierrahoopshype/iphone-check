@@ -1,0 +1,296 @@
+{
+ "device": "iPhone 17",
+ "ios": "26.5",
+ "pages": [
+  {
+   "url": "https://hoopsmatic.com/compare",
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Text box under 16px: Safari zooms the page when it is tapped",
+     "count": 2,
+     "where": [
+      "select#scrollDuration.loop-interval \"\"",
+      "select#stickyPlayer.loop-interval \"\""
+     ]
+    },
+    {
+     "kind": "Matchup broken unevenly: \"at\" or \"vs\" left at the end of a line",
+     "count": 2,
+     "where": [
+      "p \"Anything wrong? Email us at hoopsmatic@h\"",
+      "p \"For any other inquiry, contact us at ads\""
+     ]
+    },
+    {
+     "kind": "HoopsMatic name cut off in the menu",
+     "count": 1,
+     "where": [
+      "menu moved 31px"
+     ]
+    }
+   ],
+   "menu": {
+    "moved": 31,
+    "nameEnds": 104
+   },
+   "width": 402,
+   "title": "BJ Armstrong vs Antonio Davis - NBA Career Comparison",
+   "zoom": 1,
+   "picture": "out/001.png"
+  },
+  {
+   "url": "https://hoopsmatic.com/streaks-droughts",
+   "zoom": 1,
+   "title": "Just a moment...",
+   "width": 402,
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Button or link hard to hit: under 24 by 24",
+     "count": 2,
+     "where": [
+      "a \"Cloudflare\"",
+      "a.footer-text \"Privacy\""
+     ]
+    }
+   ],
+   "picture": "out/002.png"
+  },
+  {
+   "url": "https://hoopsmatic.com/shot-charts/",
+   "zoom": 1,
+   "title": "Just a moment...",
+   "width": 402,
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Button or link hard to hit: under 24 by 24",
+     "count": 2,
+     "where": [
+      "a \"Cloudflare\"",
+      "a.footer-text \"Privacy\""
+     ]
+    }
+   ],
+   "picture": "out/003.png"
+  },
+  {
+   "url": "https://hoopsmatic.com/defense",
+   "zoom": 1,
+   "title": "Just a moment...",
+   "width": 402,
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Button or link hard to hit: under 24 by 24",
+     "count": 2,
+     "where": [
+      "a \"Cloudflare\"",
+      "a.footer-text \"Privacy\""
+     ]
+    }
+   ],
+   "picture": "out/004.png"
+  },
+  {
+   "url": "https://hoopsmatic.com/g-league/",
+   "zoom": 1,
+   "title": "Just a moment...",
+   "width": 402,
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Button or link hard to hit: under 24 by 24",
+     "count": 2,
+     "where": [
+      "a \"Cloudflare\"",
+      "a.footer-text \"Privacy\""
+     ]
+    }
+   ],
+   "picture": "out/005.png"
+  },
+  {
+   "url": "https://hoopsmatic.com/real-value",
+   "zoom": 1,
+   "title": "Just a moment...",
+   "width": 402,
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Button or link hard to hit: under 24 by 24",
+     "count": 2,
+     "where": [
+      "a \"Cloudflare\"",
+      "a.footer-text \"Privacy\""
+     ]
+    }
+   ],
+   "picture": "out/006.png"
+  },
+  {
+   "url": "https://hoopsmatic.com/injuries",
+   "zoom": 1,
+   "title": "Just a moment...",
+   "width": 402,
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Button or link hard to hit: under 24 by 24",
+     "count": 2,
+     "where": [
+      "a \"Cloudflare\"",
+      "a.footer-text \"Privacy\""
+     ]
+    }
+   ],
+   "picture": "out/007.png"
+  },
+  {
+   "url": "https://hoopsmatic.com/depth-charts",
+   "zoom": 1,
+   "title": "Just a moment...",
+   "width": 402,
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Button or link hard to hit: under 24 by 24",
+     "count": 2,
+     "where": [
+      "a \"Cloudflare\"",
+      "a.footer-text \"Privacy\""
+     ]
+    }
+   ],
+   "picture": "out/008.png"
+  },
+  {
+   "url": "https://hoopsmatic.com/draft-simulator",
+   "zoom": 1,
+   "title": "Just a moment...",
+   "width": 402,
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Button or link hard to hit: under 24 by 24",
+     "count": 2,
+     "where": [
+      "a \"Cloudflare\"",
+      "a.footer-text \"Privacy\""
+     ]
+    }
+   ],
+   "picture": "out/009.png"
+  },
+  {
+   "url": "https://hoopsmatic.com/leagues/",
+   "zoom": 1,
+   "title": "Just a moment...",
+   "width": 402,
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Button or link hard to hit: under 24 by 24",
+     "count": 2,
+     "where": [
+      "a \"Cloudflare\"",
+      "a.footer-text \"Privacy\""
+     ]
+    }
+   ],
+   "picture": "out/010.png"
+  },
+  {
+   "url": "https://hoopsmatic.com/player-podcasts/",
+   "zoom": 1,
+   "title": "Just a moment...",
+   "width": 402,
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Button or link hard to hit: under 24 by 24",
+     "count": 2,
+     "where": [
+      "a \"Cloudflare\"",
+      "a.footer-text \"Privacy\""
+     ]
+    }
+   ],
+   "picture": "out/011.png"
+  },
+  {
+   "url": "https://hoopsmatic.com/dream-team-game/daily",
+   "zoom": 1,
+   "title": "Just a moment...",
+   "width": 402,
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Button or link hard to hit: under 24 by 24",
+     "count": 2,
+     "where": [
+      "a \"Cloudflare\"",
+      "a.footer-text \"Privacy\""
+     ]
+    }
+   ],
+   "picture": "out/012.png"
+  },
+  {
+   "url": "https://hoopsmatic.com/hard-cap",
+   "zoom": 1,
+   "title": "Just a moment...",
+   "width": 402,
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Button or link hard to hit: under 24 by 24",
+     "count": 2,
+     "where": [
+      "a \"Cloudflare\"",
+      "a.footer-text \"Privacy\""
+     ]
+    }
+   ],
+   "picture": "out/013.png"
+  },
+  {
+   "url": "https://hoopsmatic.com/puzzle-maker/",
+   "zoom": 1,
+   "title": "Just a moment...",
+   "width": 402,
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Button or link hard to hit: under 24 by 24",
+     "count": 2,
+     "where": [
+      "a \"Cloudflare\"",
+      "a.footer-text \"Privacy\""
+     ]
+    }
+   ],
+   "picture": "out/014.png"
+  },
+  {
+   "url": "https://hoopsmatic.com/ten-calls/",
+   "zoom": 1,
+   "title": "Just a moment...",
+   "width": 402,
+   "height": 714,
+   "faults": [
+    {
+     "kind": "Button or link hard to hit: under 24 by 24",
+     "count": 2,
+     "where": [
+      "a \"Cloudflare\"",
+      "a.footer-text \"Privacy\""
+     ]
+    }
+   ],
+   "picture": "out/015.png"
+  }
+ ],
+ "notReached": []
+}
