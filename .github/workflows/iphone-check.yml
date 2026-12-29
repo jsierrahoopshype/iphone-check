@@ -1,3 +1,4 @@
+# (See iphone-scan.yml for every section at once.)
 # Opens pages in Safari on Apple's iPhone simulator, takes pictures and looks
 # for faults that only iPhones show. Started by hand (Run workflow) or by a
 # Claude session. Pictures and report go to a branch of their own, pictures-<run>;

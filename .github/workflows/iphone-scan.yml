@@ -1,0 +1,36 @@
+# Every HoopsMatic section (sections.json) and a sample of the pages inside each,
+# in Safari on the iPhone simulator: which pages share a fault. By hand only.
+# Reports and pictures of the pages with faults: branches pictures-<run>-<part>,
+# cleared after 7 days by iphone-check.yml.
+name: iPhone scan of every section
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: macos-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo safaridriver --enable
+      - env:
+          PART: ${{ matrix.part }}
+          PARTS: 4
+        run: python3 scan.py
+      - if: always()
+        env:
+          NAME: pictures-${{ github.run_id }}-${{ matrix.part }}
+        run: |
+          [ -d out ] || exit 0
+          git config user.name iphone-check
+          git config user.email iphone-check@users.noreply.github.com
+          git checkout --orphan "$NAME"
+          git rm -rfq --cached .
+          git add -f out
+          git commit -qm "iPhone scan $NAME"
+          git push -q origin "$NAME"
