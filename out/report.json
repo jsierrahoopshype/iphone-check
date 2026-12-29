@@ -1,0 +1,32 @@
+{
+  "device": "iPhone 17",
+  "ios": "26.5",
+  "pages": [
+    {
+      "url": "https://hoopsmatic.com/shot-charts/",
+      "pictures": [
+        "out/page1-screen1.png",
+        "out/page1-screen2.png",
+        "out/page1-screen3.png",
+        "out/page1-screen4.png",
+        "out/page1-screen5.png"
+      ],
+      "zoom": 1,
+      "title": "NBA Shot Charts: Every Shot Since 1996-97, Replayed in 3D | HoopsMatic",
+      "width": 402,
+      "height": 714,
+      "faults": [
+        {
+          "kind": "Button or link smaller than 24 by 24",
+          "count": 4,
+          "where": [
+            "a.gc-open \"Game chart: New Orleans Pelicans at Toro\"",
+            "a.gc-open \"Game chart: Cleveland Cavaliers at Bosto\"",
+            "a.gc-open \"Game chart: Golden State Warriors at Pho\"",
+            "a.gc-open \"Game chart: Minnesota Timberwolves at De\""
+          ]
+        }
+      ]
+    }
+  ]
+}
