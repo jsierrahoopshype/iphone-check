@@ -102,7 +102,13 @@ def main():
             try:
                 call('POST', s + '/url', {'url': url}, 180)
                 time.sleep(4)
-                page.update(js(probes))
+                found = js(probes)
+                if found.get('blocked'):
+                    # The site takes this machine for a bot. Never worked around: stop here.
+                    page['error'] = 'Cloudflare showed its human check instead of the page; nothing was checked'
+                    print(url, '-', page['error'], flush=True)
+                    break
+                page.update(found)
                 for n in range(SCREENS):
                     shot = 'out/page%d-screen%d.png' % (i, n + 1)
                     simctl('io', device['udid'], 'screenshot', shot)

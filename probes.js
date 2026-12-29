@@ -1,4 +1,6 @@
 // Run inside the page on the iPhone. Returns what a person would call broken.
+// Cloudflare's "are you human" screen instead of the page: say so, judge nothing.
+if (/^just a moment/i.test(document.title) || document.querySelector('#challenge-form, #challenge-running, script[src*="/cdn-cgi/challenge-platform/"][src*="orchestrate"]')) return { blocked: true };
 const vw = document.documentElement.clientWidth, out = { width: vw, height: innerHeight, title: document.title, zoom: visualViewport ? visualViewport.scale : 1, faults: [] };
 const name = (e) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/)[0] : '') + ' "' + (e.innerText || e.placeholder || e.alt || '').trim().replace(/\s+/g, ' ').slice(0, 40) + '"';
 const seen = (e) => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.visibility !== 'hidden' && c.opacity !== '0'; };
@@ -26,7 +28,7 @@ for (let n; (n = walker.nextNode());) {
   if (!m || !n.parentElement || !seen(n.parentElement)) continue;
   let box = n.parentElement;
   while (box.parentElement && box.textContent.trim().length <= n.data.trim().length + 6) box = box.parentElement;
-  if (box.textContent.trim().length > 110 || !box.querySelector('img,svg,a')) continue;
+  if (/@\w/.test(box.textContent) || box.textContent.trim().length > 110 || !box.querySelector('img,svg,a')) continue;
   const w = document.createRange(); w.setStart(n, m.index + m[1].length); w.setEnd(n, m.index + m[1].length + m[2].length);
   const at = w.getBoundingClientRect(), rest = document.createRange(); rest.setStart(n, n.length); rest.setEnd(box, box.childNodes.length);
   const next = [...rest.getClientRects()].find((r) => r.width > 2), before = document.createRange(); before.setStart(box, 0); before.setEnd(n, m.index);
@@ -41,13 +43,4 @@ if (row && brand) {
   if (b.left < r.left - 1 && b.right > r.left + 8) out.faults.push({ kind: 'HoopsMatic name cut off in the menu', count: 1, where: ['menu moved ' + Math.round(row.scrollLeft) + 'px'] });
 }
 add('Stuck to the screen and taller than half of it', all.filter((e) => /fixed|sticky/.test(getComputedStyle(e).position) && e.getBoundingClientRect().height > document.documentElement.clientHeight / 2));
-// For the scan: the other kinds of page in this section.
-const base = '/' + (location.pathname.split('/')[1] || ''), kinds = {};
-for (const a of document.querySelectorAll('a[href]')) {
-  const u = new URL(a.href, location.href), p = u.pathname;
-  if (u.origin !== location.origin || base === '/' || !p.startsWith(base + '/') || p === location.pathname || /\.[a-z0-9]{2,5}$|\/(api|admin)\//i.test(p)) continue;
-  const parts = p.slice(base.length).split('/').filter(Boolean), key = parts.length + ':' + (parts.length > 1 ? parts[0] : /\d/.test(parts[0]) ? '#' : '');
-  if (parts.length && !kinds[key]) kinds[key] = u.origin + p;
-}
-out.links = Object.values(kinds);
 return out;
