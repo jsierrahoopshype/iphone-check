@@ -62,6 +62,23 @@ def ready(driver, seconds=90):
     sys.exit('safaridriver never answered')
 
 
+def connect(udid):
+    """Safari's first start on a fresh machine is slow, so it is opened once by
+    hand and the connection gets three tries."""
+    simctl('spawn', udid, 'defaults', 'write', 'com.apple.mobilesafari', 'AllowRemoteAutomation', '-bool', 'true')
+    simctl('openurl', udid, 'https://hoopsmatic.com/robots.txt', timeout=300)
+    time.sleep(25)
+    for turn in range(1, 4):
+        began = time.time()
+        try:
+            return call('POST', '/session', {'capabilities': {'alwaysMatch': {
+                'browserName': 'safari', 'platformName': 'iOS', 'safari:useSimulator': True, 'safari:deviceUDID': udid}}}, 300)['sessionId']
+        except (RuntimeError, OSError) as e:
+            print('Try %d failed after %ds: %s' % (turn, time.time() - began, e), flush=True)
+            simctl('io', udid, 'screenshot', 'out/no-connection-%d.png' % turn)
+    sys.exit('Safari could not be driven')
+
+
 def main():
     urls = pages(os.environ.get('PAGES', ''))
     device, version = pick(json.loads(simctl('list', 'devices', 'available', '--json')), os.environ.get('DEVICE', '').strip())
@@ -76,8 +93,7 @@ def main():
     session = None
     try:
         ready(driver)
-        session = call('POST', '/session', {'capabilities': {'alwaysMatch': {
-            'browserName': 'safari', 'platformName': 'iOS', 'safari:useSimulator': True, 'safari:deviceUDID': device['udid']}}}, 300)['sessionId']
+        session = connect(device['udid'])
         s = '/session/' + session
         js = lambda code: call('POST', s + '/execute/sync', {'script': code, 'args': []})
         for i, url in enumerate(urls, 1):
