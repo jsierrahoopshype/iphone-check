@@ -1,0 +1,48 @@
+# Opens pages in Safari on Apple's iPhone simulator, takes pictures and looks
+# for faults that only iPhones show. Started by hand (Run workflow) or by a
+# Claude session. Pictures and report go to a branch of their own, pictures-<run>;
+# branches older than 7 days are removed. No secrets. Keep this repo public:
+# Mac machines cost nothing on public repos and ten times the minutes on private ones.
+name: iPhone check
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: Up to 5 full addresses, separated by spaces
+        required: true
+      device:
+        description: iPhone name as Apple writes it (empty = newest standard iPhone)
+        required: false
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Allow Safari to be driven
+        run: sudo safaridriver --enable
+      - name: Look at the pages
+        env:
+          PAGES: ${{ inputs.pages }}
+          DEVICE: ${{ inputs.device }}
+        run: python3 check.py
+      - name: Keep the pictures
+        if: always()
+        env:
+          RUN: ${{ github.run_id }}
+        run: |
+          [ -d out ] || exit 0
+          git config user.name iphone-check
+          git config user.email iphone-check@users.noreply.github.com
+          git checkout --orphan "pictures-$RUN"
+          git rm -rfq --cached .
+          git add -f out
+          git commit -qm "iPhone check $RUN"
+          git push -q origin "pictures-$RUN"
+          git fetch -q origin '+refs/heads/pictures-*:refs/remotes/origin/pictures-*'
+          old=$(($(date +%s) - 604800))
+          git for-each-ref --format='%(committerdate:unix) %(refname:lstrip=3)' 'refs/remotes/origin/pictures-*' | while read -r when name; do
+            [ "$when" -lt "$old" ] && git push -q origin --delete "$name" || true
+          done
