@@ -1,0 +1,27 @@
+# Proves zoom-fix.js on the simulator, on a practice page (no site is opened).
+name: iPhone zoom test
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo safaridriver --enable
+      - name: Look at the pages
+        run: python3 zoomtest.py
+      - if: always()
+        env:
+          RUN: ${{ github.run_id }}
+        run: |
+          [ -d out ] || exit 0
+          git config user.name iphone-check
+          git config user.email iphone-check@users.noreply.github.com
+          git checkout --orphan "pictures-$RUN"
+          git rm -rfq --cached .
+          git add -f out
+          git commit -qm "zoom test"
+          git push -q origin "pictures-$RUN"
