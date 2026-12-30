@@ -32,16 +32,16 @@ def main():
         s = '/session/' + check.connect(udid)
         js = lambda c: check.call('POST', s + '/execute/sync', {'script': c, 'args': []})
         for page in ('plain', 'fix'):
-            for el in ('s', 'i', 'big'):
+            for el in ('i', 'big', 's'):
                 check.call('POST', s + '/url', {'url': 'http://127.0.0.1:8123/' + page})
                 time.sleep(1.5)
                 e = list(check.call('POST', s + '/element', {'using': 'css selector', 'value': '#' + el}).values())[0]
                 r = js('const r=document.getElementById("%s").getBoundingClientRect();return [r.x+20,r.y+20]' % el)
-                how = 'click'
-                check.call('POST', s + '/element/' + e + '/click', {})
-                time.sleep(2)
+                how = 'type'
+                check.call('POST', s + '/element/' + e + '/value', {'text': 'R'})
+                time.sleep(4)
                 shot = 'out/%s-%s.png' % (page, el); check.simctl('io', udid, 'screenshot', shot)
-                st = js('return [visualViewport.scale, window.seen||"", document.activeElement.id, getComputedStyle(document.getElementById("%s")).fontSize]' % el)
+                st = js('return [visualViewport.scale, window.seen||"", document.activeElement.id, document.querySelector("meta[name=viewport]").content, innerWidth, getComputedStyle(document.getElementById("%s")).fontSize]' % el)
                 js('document.activeElement.blur()'); time.sleep(.8)
                 rows.append([page, el, how] + st + [js('return getComputedStyle(document.getElementById("%s")).fontSize' % el)])
                 print(rows[-1], flush=True)
