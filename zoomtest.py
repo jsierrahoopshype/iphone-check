@@ -6,7 +6,7 @@ import check
 PAGE = '''<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>zoom</title>
 <style>body{margin:16px;font:16px system-ui}select,input{font-size:13px;height:40px;margin:30px 0;display:block}</style>
 <select id="s"><option>Points per game<option>Rebounds</select><input id="i" placeholder="Search a player"><input id="big" style="font-size:16px" placeholder="16px">
-<p style="height:300px">x</p>%s'''
+<p style="height:300px">x</p><script>seen="";for(const t of ["touchstart","touchend","mousedown","focusin","click"])addEventListener(t,e=>seen+=t+" ",true);visualViewport.addEventListener("resize",()=>seen+="["+visualViewport.scale.toFixed(2)+"] ")</script>%s'''
 
 
 class Site(http.server.BaseHTTPRequestHandler):
@@ -36,17 +36,12 @@ def main():
                 check.call('POST', s + '/url', {'url': 'http://127.0.0.1:8123/' + page})
                 time.sleep(1.5)
                 e = list(check.call('POST', s + '/element', {'using': 'css selector', 'value': '#' + el}).values())[0]
-                r = js('const r=document.getElementById("%s").getBoundingClientRect();window.ts=0;addEventListener("touchstart",()=>ts++,true);return [r.x+20,r.y+20]' % el)
-                try:
-                    check.call('POST', s + '/actions', {'actions': [{'type': 'pointer', 'id': 'f', 'parameters': {'pointerType': 'touch'}, 'actions': [
-                        {'type': 'pointerMove', 'duration': 0, 'x': int(r[0]), 'y': int(r[1])}, {'type': 'pointerDown', 'button': 0}, {'type': 'pause', 'duration': 80}, {'type': 'pointerUp', 'button': 0}]}]})
-                    how = 'touch'
-                except RuntimeError as err:
-                    print('touch action:', err); how = 'click'
-                    check.call('POST', s + '/element/' + e + '/click', {})
+                r = js('const r=document.getElementById("%s").getBoundingClientRect();return [r.x+20,r.y+20]' % el)
+                how = 'click'
+                check.call('POST', s + '/element/' + e + '/click', {})
                 time.sleep(2)
                 shot = 'out/%s-%s.png' % (page, el); check.simctl('io', udid, 'screenshot', shot)
-                st = js('return [visualViewport.scale, ts, document.activeElement.id, getComputedStyle(document.getElementById("%s")).fontSize]' % el)
+                st = js('return [visualViewport.scale, window.seen||"", document.activeElement.id, getComputedStyle(document.getElementById("%s")).fontSize]' % el)
                 js('document.activeElement.blur()'); time.sleep(.8)
                 rows.append([page, el, how] + st + [js('return getComputedStyle(document.getElementById("%s")).fontSize' % el)])
                 print(rows[-1], flush=True)
