@@ -66,7 +66,13 @@ def connect(udid):
     """Safari's first start on a fresh machine is slow, so it is opened once by
     hand and the connection gets three tries."""
     simctl('spawn', udid, 'defaults', 'write', 'com.apple.mobilesafari', 'AllowRemoteAutomation', '-bool', 'true')
-    simctl('openurl', udid, 'https://hoopsmatic.com/robots.txt', timeout=300)
+    for turn in range(4):  # a cold simulator can time out on this (code 60)
+        try:
+            simctl('openurl', udid, 'https://hoopsmatic.com/robots.txt', timeout=300)
+            break
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
+            print('Safari did not open yet:', getattr(e, 'returncode', 'timeout'), flush=True)
+            time.sleep(20)
     time.sleep(25)
     for turn in range(1, 4):
         began = time.time()
