@@ -1,0 +1,36 @@
+{
+  "device": "iPhone 17",
+  "ios": "26.5",
+  "pages": [
+    {
+      "url": "https://hoopsmatic.com/phone/garbage-time/",
+      "pictures": [
+        "out/page1-screen1.png",
+        "out/page1-screen2.png",
+        "out/page1-screen3.png",
+        "out/page1-screen4.png",
+        "out/page1-screen5.png"
+      ],
+      "zoom": 1,
+      "title": "NBA Garbage-Time Stats: Garbage-Time Leaders & Real vs Official | HoopsMatic (phone view)",
+      "width": 402,
+      "height": 714,
+      "faults": [
+        {
+          "kind": "Page is wider than the screen, so it slides sideways",
+          "count": 1,
+          "where": [
+            "div#phone.w390 \"\""
+          ]
+        },
+        {
+          "kind": "Button or link hard to hit: under 24 by 24",
+          "count": 1,
+          "where": [
+            "a#full \"Open the full-width page\""
+          ]
+        }
+      ]
+    }
+  ]
+}
