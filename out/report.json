@@ -1,0 +1,74 @@
+[
+ [
+  "plain",
+  "i",
+  "type",
+  1,
+  "[1.00] focusin ",
+  "i",
+  "width=device-width,initial-scale=1",
+  402,
+  "13px",
+  "13px"
+ ],
+ [
+  "plain",
+  "big",
+  "type",
+  1,
+  "[1.00] focusin ",
+  "big",
+  "width=device-width,initial-scale=1",
+  402,
+  "16px",
+  "16px"
+ ],
+ [
+  "plain",
+  "s",
+  "type",
+  1,
+  "[1.00] focusin ",
+  "s",
+  "width=device-width,initial-scale=1",
+  402,
+  "13px",
+  "13px"
+ ],
+ [
+  "fix",
+  "i",
+  "type",
+  1,
+  "[1.00] focusin ",
+  "i",
+  "width=device-width,initial-scale=1, maximum-scale=1",
+  402,
+  "13px",
+  "13px"
+ ],
+ [
+  "fix",
+  "big",
+  "type",
+  1,
+  "[1.00] focusin ",
+  "big",
+  "width=device-width,initial-scale=1, maximum-scale=1",
+  402,
+  "16px",
+  "16px"
+ ],
+ [
+  "fix",
+  "s",
+  "type",
+  1,
+  "[1.00] focusin ",
+  "s",
+  "width=device-width,initial-scale=1, maximum-scale=1",
+  402,
+  "13px",
+  "13px"
+ ]
+]
