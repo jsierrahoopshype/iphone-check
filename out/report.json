@@ -1,0 +1,62 @@
+[
+ [
+  "plain",
+  "s",
+  "click",
+  1,
+  "[1.00] touchstart ",
+  "",
+  "13px",
+  "13px"
+ ],
+ [
+  "plain",
+  "i",
+  "click",
+  1,
+  "[1.00] touchstart touchend touchstart ",
+  "",
+  "13px",
+  "13px"
+ ],
+ [
+  "plain",
+  "big",
+  "click",
+  1,
+  "[1.00] touchstart touchend touchstart ",
+  "",
+  "16px",
+  "16px"
+ ],
+ [
+  "fix",
+  "s",
+  "click",
+  1,
+  "[1.00] touchstart touchend touchstart ",
+  "",
+  "13px",
+  "13px"
+ ],
+ [
+  "fix",
+  "i",
+  "click",
+  1,
+  "[1.00] touchstart touchend touchstart ",
+  "",
+  "13px",
+  "13px"
+ ],
+ [
+  "fix",
+  "big",
+  "click",
+  1,
+  "[1.00] touchstart touchend touchstart ",
+  "",
+  "16px",
+  "16px"
+ ]
+]
