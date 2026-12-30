@@ -49,13 +49,13 @@ def call(method, path, body=None, timeout=120):
         raise RuntimeError(e.read().decode(errors='replace')[:400])
 
 
-def ready(driver, seconds=90):
+def ready(driver, seconds=300):
     end = time.time() + seconds
     while time.time() < end:
         if driver.poll() is not None:
             sys.exit('safaridriver stopped with code %s' % driver.returncode)
         try:
-            call('GET', '/status', timeout=5)
+            call('GET', '/status', timeout=20)
             return
         except (OSError, RuntimeError, ValueError, KeyError):
             time.sleep(1)
