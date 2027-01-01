@@ -1,0 +1,38 @@
+{
+  "device": "iPhone 17",
+  "ios": "26.5",
+  "pages": [
+    {
+      "url": "https://hoopsmatic.com/who-would-win/tournament/nba-champions/",
+      "pictures": [
+        "out/page1-screen1.png",
+        "out/page1-screen2.png",
+        "out/page1-screen3.png",
+        "out/page1-screen4.png",
+        "out/page1-screen5.png"
+      ],
+      "faults": [
+        {
+          "kind": "Button or link hard to hit: under 24 by 24",
+          "count": 16,
+          "where": [
+            "a \"Thunder\"",
+            "a \"Warriors\"",
+            "a \"Spurs\"",
+            "a \"Warriors\"",
+            "a \"Heat\"",
+            "a \"Celtics\""
+          ]
+        }
+      ],
+      "zoom": 1,
+      "title": "NBA champions bracket: 16 title teams, one simulated winner | HoopsMatic",
+      "width": 402,
+      "height": 714,
+      "menu": {
+        "moved": 393,
+        "nameEnds": -258
+      }
+    }
+  ]
+}
