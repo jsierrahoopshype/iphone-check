@@ -1,0 +1,30 @@
+{
+  "device": "iPhone 17",
+  "ios": "26.5",
+  "pages": [
+    {
+      "url": "https://hoopsmatic.com/who-would-win/tournament/",
+      "pictures": [
+        "out/page1-screen1.png",
+        "out/page1-screen2.png",
+        "out/page1-screen3.png",
+        "out/page1-screen4.png",
+        "out/page1-screen5.png"
+      ],
+      "faults": [],
+      "zoom": 1,
+      "title": "NBA tournament simulator: great teams from every era in one bracket | HoopsMatic",
+      "width": 402,
+      "height": 714,
+      "menu": {
+        "moved": 393,
+        "nameEnds": -258
+      }
+    },
+    {
+      "url": "https://hoopsmatic.com/who-would-win/",
+      "pictures": [],
+      "error": "Cloudflare showed its human check instead of the page; nothing was checked"
+    }
+  ]
+}
